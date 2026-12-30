@@ -1,0 +1,87 @@
+/* 모든 요소의 크기 계산을 쉽게 */
+* { box-sizing: border-box; }
+
+/* hidden 표시가 있으면 확실히 숨기기 */
+[hidden] { display: none !important; }
+
+/* 전체: 따뜻한 분홍 배경, 큰 글씨 */
+html { font-size: 20px; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(160deg, #fff5f0, #ffd6e4);
+  color: #5a2a3c;
+  font-family: "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  line-height: 1.6;
+}
+header { text-align: center; padding: 1.2rem 1rem 0.4rem; }
+h1 { margin: 0; font-size: 1.9rem; color: #c2255c; }
+h2 { font-size: 1.3rem; text-align: center; }
+main { max-width: 760px; margin: 0 auto; padding: 0 1rem 1.5rem; }
+
+/* 멤버 카드 모음: 화면 폭에 따라 자동 줄바꿈 */
+#members { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+.card {
+  width: 200px;
+  padding: 1rem;
+  background: white;
+  border: 3px solid #ffc2d4;
+  border-radius: 28px;
+  box-shadow: 0 8px 20px rgba(194, 37, 92, 0.15);
+  transition: transform 0.2s;
+}
+.card:hover { transform: translateY(-6px); border-color: #f06595; }
+
+/* 동그란 얼굴 사진 (사진이 없으면 이름 글자가 보여요) */
+.face {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 140px;
+  height: 140px;
+  margin: 0 auto 0.6rem;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #ffdeeb;
+  color: #c2255c;
+  font-size: 2rem;
+  font-weight: bold;
+}
+.face img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.face.small { width: 64px; height: 64px; margin: 0; font-size: 1.1rem; flex-shrink: 0; }
+
+/* 버튼과 입력칸 공통 */
+button, input { font: inherit; color: inherit; border-radius: 999px; }
+button { cursor: pointer; }
+button:focus-visible, input:focus-visible { outline: 4px solid #862e9c; outline-offset: 2px; }
+
+/* 채팅 화면 */
+.chat-top { display: flex; align-items: center; gap: 0.8rem; margin: 0.6rem 0; }
+.chat-top h2 { margin: 0; font-size: 1.15rem; }
+#back, #quick button { background: white; border: 2px solid #f783ac; padding: 0.4rem 0.9rem; }
+#messages {
+  height: 45vh;
+  min-height: 260px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.75);
+  border-radius: 24px;
+}
+/* 말풍선 */
+.msg {
+  max-width: 80%;
+  padding: 0.6rem 1rem;
+  border-radius: 22px;
+  white-space: pre-line;   /* 줄바꿈 보이게 */
+  overflow-wrap: anywhere; /* 긴 글자도 넘치지 않게 */
+}
+.bot  { align-self: flex-start; background: #ffe3ec; border-bottom-left-radius: 6px; }
+.user { align-self: flex-end; background: #d6336c; color: white; border-bottom-right-radius: 6px; }
+
+#quick { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.8rem 0; }
+#form { display: flex; gap: 0.5rem; }
+#input { flex: 1; min-width: 0; padding: 0.7rem 1.1rem; border: 2px solid #f783ac; }
+#form button { background: #d6336c; color: white; border: none; padding: 0.7rem 1.3rem; }
